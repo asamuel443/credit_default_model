@@ -1,6 +1,6 @@
 # Credit Default Model
 
-**Predicting loan default on the German Credit dataset, and testing whether Monte Carlo Tree Search can discover engineered features that beat a strong baseline.** It can't, once the evaluation is done properly, and the project shows how to tell.
+**Predicting loan default on the German Credit dataset with a Monte Carlo Tree Search engine that automatically engineers credit-risk features, evaluated rigorously with nested cross-validation.** That evaluation caught a false improvement a single train/test split had reported.
 
 [![CI](https://github.com/asamuel443/credit_default_model/actions/workflows/ci.yml/badge.svg)](https://github.com/asamuel443/credit_default_model/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776ab)
