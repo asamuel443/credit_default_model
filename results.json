@@ -1,0 +1,132 @@
+{
+  "rows": [
+    {
+      "model": "Logistic regression",
+      "auc_mean": 0.780642857142857,
+      "auc_std": 0.030948384095686038
+    },
+    {
+      "model": "Logistic regression + MCTS",
+      "auc_mean": 0.7804047619047619,
+      "auc_std": 0.03252950866890495,
+      "gain_mean": -0.00023809523809526685,
+      "gain_se": 0.0007613908414142311,
+      "wins": 6,
+      "splits": 15,
+      "search_optimism": 0.005243665762166719,
+      "no_feature_chosen": 0
+    },
+    {
+      "model": "XGBoost",
+      "auc_mean": 0.7913968253968254,
+      "auc_std": 0.034217130320098724
+    },
+    {
+      "model": "XGBoost + MCTS",
+      "auc_mean": 0.7905793650793651,
+      "auc_std": 0.029502881910625015,
+      "gain_mean": -0.0008174603174603205,
+      "gain_se": 0.0026690462199347328,
+      "wins": 7,
+      "splits": 15,
+      "search_optimism": 0.0025814971801689495,
+      "no_feature_chosen": 0
+    }
+  ],
+  "selected": {
+    "Logistic regression + MCTS": [
+      [
+        "duration_over_residence_since"
+      ],
+      [
+        "duration_log1p"
+      ],
+      [
+        "duration_over_credit_amount"
+      ],
+      [
+        "duration_times_existing_credits"
+      ],
+      [
+        "duration_over_credit_amount"
+      ],
+      [
+        "residence_since_log1p"
+      ],
+      [
+        "duration_over_existing_credits"
+      ],
+      [
+        "duration_over_credit_amount"
+      ],
+      [
+        "duration_over_residence_since"
+      ],
+      [
+        "installment_commitment_over_residence_since"
+      ],
+      [
+        "installment_commitment_over_residence_since"
+      ],
+      [
+        "duration_times_installment_commitment"
+      ],
+      [
+        "credit_amount_over_residence_since"
+      ],
+      [
+        "duration_over_credit_amount"
+      ],
+      [
+        "duration_times_existing_credits"
+      ]
+    ],
+    "XGBoost + MCTS": [
+      [
+        "duration_times_installment_commitment"
+      ],
+      [
+        "duration_over_age"
+      ],
+      [
+        "duration_over_age"
+      ],
+      [
+        "duration_over_credit_amount"
+      ],
+      [
+        "duration_times_installment_commitment"
+      ],
+      [
+        "residence_since_over_num_dependents"
+      ],
+      [
+        "installment_commitment_over_residence_since"
+      ],
+      [
+        "duration_over_age"
+      ],
+      [
+        "duration_times_installment_commitment"
+      ],
+      [
+        "installment_commitment_over_num_dependents"
+      ],
+      [
+        "residence_since_over_num_dependents"
+      ],
+      [
+        "duration_over_age"
+      ],
+      [
+        "installment_commitment_over_age"
+      ],
+      [
+        "duration_over_credit_amount"
+      ],
+      [
+        "duration_over_age"
+      ]
+    ]
+  }
+}

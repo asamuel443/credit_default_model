@@ -18,11 +18,17 @@ from sklearn.model_selection import cross_val_score
 from xgboost_model import build_xgboost_pipeline
 
 
-def build_candidates(X, numeric_cols):
-    """Return a list of (name, fn) pairs. Each fn(X) -> pd.Series."""
+def build_candidates(X, numeric_cols, unary=True):
+    """
+    Return a list of (name, fn) pairs. Each fn(X) -> pd.Series.
+
+    unary=False skips the single-column transforms. On non-negative columns (all of them in
+    German Credit) log1p, sqrt and square are monotonic, so a tree model can already split on
+    the raw column at the same points: they add nothing for XGBoost, only for linear models.
+    """
     candidates = []
 
-    for col in numeric_cols:
+    for col in numeric_cols if unary else []:
         col_min = X[col].min()
         candidates.append((f"{col}_log1p", lambda X, c=col, m=col_min: np.log1p(X[c] - m + 1)))
         candidates.append((f"{col}_sqrt", lambda X, c=col: np.sqrt(X[c].abs())))
@@ -65,8 +71,14 @@ def _ucb1(child, parent_visits, exploration):
 
 
 def search(X_train, y_train, candidates, iterations=40, max_depth=4, cv_folds=3,
-           exploration=0.05, seed=42):
-    """Run MCTS over candidate feature subsets. Returns (best_subset, best_cv_auc, baseline_cv_auc)."""
+           exploration=0.05, seed=42, build_model=build_xgboost_pipeline):
+    """
+    Run MCTS over candidate feature subsets, scoring each by cross-validated AUC of the model
+    that build_model(X) returns. Returns (best_subset, best_cv_auc, baseline_cv_auc).
+
+    best_cv_auc is optimistic: it's the best of many subsets scored on the same folds.
+    Judge the result on data the search never saw (see evaluate.py).
+    """
     rng = random.Random(seed)
     root = MCTSNode(selected=(), last_index=-1)
     cache = {}
@@ -74,7 +86,7 @@ def search(X_train, y_train, candidates, iterations=40, max_depth=4, cv_folds=3,
     def evaluate(selected):
         if selected not in cache:
             X_aug = augment(X_train, candidates, selected)
-            model = build_xgboost_pipeline(X_aug)
+            model = build_model(X_aug)
             cache[selected] = cross_val_score(
                 model, X_aug, y_train, cv=cv_folds, scoring="roc_auc"
             ).mean()
